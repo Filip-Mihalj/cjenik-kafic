@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="Digitalni cijenik za kafic - pregled pica prilagodjen mobitelu i QR kodu."
+    />
+    <title>Cijenik - Kafic Aurora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-left"></div>
+    <div class="bg-orb bg-orb-right"></div>
+
+    <main class="app-shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">Digitalni meni</p>
+          <h1>Kafic Aurora</h1>
+          <p class="hero-text">
+            Brzi pregled pica za mobitel. Otvori putem QR koda, filtriraj po kategorijama i pronadi
+            ono sto ti treba bez prevrtanja papira.
+          </p>
+          <div class="hero-meta">
+            <span>Wi-Fi friendly</span>
+            <span>Mobile first</span>
+            <span>Always up to date</span>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-item">
+            <span class="label">Radno vrijeme</span>
+            <strong>07:00 - 00:00</strong>
+          </div>
+          <div class="hero-panel-item">
+            <span class="label">Lokacija</span>
+            <strong>Centar grada</strong>
+          </div>
+          <div class="hero-panel-item highlight">
+            <span class="label">Preporuka dana</span>
+            <strong>Hladna limunada i espresso tonic</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar card" aria-label="Filtri menija">
+        <label class="search-box" for="searchInput">
+          <span>Pretraga</span>
+          <input id="searchInput" type="search" placeholder="Kava, sok, pivo, zestica..." />
+        </label>
+
+        <div class="filters" id="categoryFilters" role="tablist" aria-label="Kategorije pica"></div>
+      </section>
+
+      <section class="menu-grid">
+        <div class="menu-column card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Ponuda</p>
+              <h2 id="sectionTitle">Svi artikli</h2>
+            </div>
+            <p class="result-count" id="resultCount"></p>
+          </div>
+          <div class="menu-items" id="menuItems"></div>
+        </div>
+
+        <aside class="info-column card">
+          <div class="info-block accent">
+            <p class="eyebrow">Napomena</p>
+            <p>
+              Cijene su informativne i mogu se promijeniti bez najave. Ako zelis drukciju verziju,
+              lako se mijenja popis u JavaScriptu.
+            </p>
+          </div>
+          <div class="info-block">
+            <p class="eyebrow">Kako koristiti</p>
+            <ol>
+              <li>Upravi QR kod prema ovoj stranici.</li>
+              <li>Gosti otvaraju meni na mobitelu.</li>
+              <li>Po potrebi samo azuriras jednu datoteku.</li>
+            </ol>
+          </div>
+          <div class="info-block">
+            <p class="eyebrow">Posebno za lokal</p>
+            <p>
+              Dodani su filteri, pretraga i pregledna karticna struktura da stranica izgleda dobro i
+              na velikom ekranu i na malom telefonu.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="menuItemTemplate">
+      <article class="menu-item">
+        <div class="item-copy">
+          <div class="item-topline">
+            <h3></h3>
+            <span class="price"></span>
+          </div>
+          <p class="description"></p>
+        </div>
+        <div class="tags"></div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
